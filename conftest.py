@@ -6,6 +6,9 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.webdriver import WebDriver
 
+from api.client import ApiClient
+from config.settings import BASE_URL, TOKEN
+
 
 @pytest.fixture
 def driver() -> Iterator[WebDriver]:
@@ -18,6 +21,14 @@ def driver() -> Iterator[WebDriver]:
     web_driver.set_page_load_timeout(120)
     yield web_driver
     web_driver.quit()
+
+
+@pytest.fixture
+def client() -> ApiClient:
+    """Фикстура API-клиента для kinopoisk.dev."""
+    api_client: ApiClient = ApiClient(base_url=BASE_URL, token=TOKEN)
+    yield api_client
+    api_client.close()
 
 
 @pytest.hookimpl(hookwrapper=True)
